@@ -1,0 +1,17 @@
+# 도입부 최종 — HeyGen image_to_video (heygen-video-1), 2026-11-26
+# image = asset 5d0da53546ab4e8385f4807965b1f794 (assets-src/images/sohee-white-shirt-home-frame.png), endImage 없음
+# duration 26, resolution 1080p, promptEnhancement quality, seed 26112602
+# video_id 432bbf5547f34553be82b47d5d3b041b → assets-src/video/sohee-intro-26s-raw.mp4
+# 클립 시간 = 도입부 시간 − 4.0초
+
+Locked-off camera on a tripod. No camera movement, no zoom, no cut.
+The woman in the white shirt stands still behind the desk, hands in her pockets.
+Her mouth stays closed the whole time. She does not speak.
+0-4.5 s: immediately shift her gaze from the lens toward off-screen frame-left, slowly taking in the room. One soft breath.
+4.5-5.5 s: her gaze lowers to the monitor at the lower right.
+5.5-14 s: she reads the screen. Small natural blinks. Her head barely moves. Her slight smile softens into a calm, thoughtful expression.
+14-19.5 s: her eyes move from the monitor down to the desk surface in front of her.
+19.5-26 s: she keeps looking at the desk, thinking, lips closed, very still.
+Once her eyes leave the lens, they never return to it.
+Keep her face and every existing detail of the background, furniture, light, monitor and clothing unchanged.
+Add no shelves, no text, no logos, no new objects. No music, no dialogue.

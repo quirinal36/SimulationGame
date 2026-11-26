@@ -1,0 +1,6 @@
+# 배포에 올리지 않는 것. 빌드는 Vercel에서 npm run build로 다시 한다
+# 원본 이미지·영상과 문서, 캡처는 수십 MB라 올리지 않는다
+assets-src
+docs
+dist
+node_modules

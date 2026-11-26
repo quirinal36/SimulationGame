@@ -1,0 +1,13 @@
+# M1 무언 연기 시험 — HeyGen image_to_video (heygen-video-1), 2026-11-26
+# image = endImage = asset 5d0da53546ab4e8385f4807965b1f794 (assets-src/images/sohee-white-shirt-home-frame.png)
+# duration 5, resolution 1080p, promptEnhancement quality, seed 26112601
+# video_id 0282717ed98c4a6ea85f3788e4838639 → assets-src/video/m1-test-5s-raw.mp4
+# 차감: 4크레딧 (73 → 69)
+
+Locked-off camera on a tripod. No camera movement, no zoom, no cut.
+The woman in the white shirt stands still, hands in her pockets, mouth closed. She does not speak.
+0-1 s: her eyes leave the lens immediately and lower to the monitor at the lower right of the frame.
+1-3.5 s: she reads it, with small natural blinks. Her head barely moves.
+3.5-5 s: her gaze rises slowly back to the starting pose.
+Keep her face and every existing detail of the background, furniture, light and clothing unchanged.
+Add no text, no logos, no new objects. No music, no dialogue.

@@ -1,0 +1,816 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+p,
+h1,
+h2,
+dl,
+dd,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 무대 ─────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+  overflow: hidden;
+  background: var(--paper);
+  word-break: keep-all;
+  line-break: strict;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.left-plate {
+  position: absolute;
+  inset: 0;
+}
+
+/* 한 회차를 감싸지만 상자는 만들지 않는다. 재생 오류 동안 inert를 걸기 위한 묶음이다 */
+.run {
+  display: contents;
+}
+
+/* 시작 화면 → 창고 전경: 400ms 투명도(계획서 5.5). 종이 위로 방이 떠오른다.
+   전경을 투명하게 시작하면 아래에서 예열하는 영상이 비치므로, 장면 전체를 덮은 종이를 걷는다 */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  pointer-events: none;
+  animation: veil-lift 400ms linear forwards;
+}
+
+@keyframes veil-lift {
+  to {
+    opacity: 0;
+  }
+}
+
+.left-page-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(1056 * var(--u));
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── 두 목소리: 소희의 생각 ─────────────────────────── */
+
+.thought {
+  max-width: calc(736 * var(--u));
+  font-family: var(--serif);
+  font-size: calc(var(--thought-size) * var(--u));
+  line-height: calc(var(--thought-leading) * var(--u));
+  font-weight: 400;
+  white-space: pre-line;
+}
+
+/* 결정 화면의 생각은 장부 속에 놓이므로 한 단계 작게 */
+.decision .thought {
+  font-size: calc(28 * var(--u));
+  line-height: calc(44 * var(--u));
+}
+
+/* 풀블리드 영상 위: 왼쪽 벽의 밝은 면에 직접 조판한다(명도 대비 5.8 이상인 자리) */
+.wall-text {
+  position: absolute;
+  top: calc(440 * var(--u));
+  left: calc(240 * var(--u));
+  display: grid;
+  gap: calc(20 * var(--u));
+  width: calc(480 * var(--u));
+}
+
+.name-tag {
+  display: flex;
+  align-items: baseline;
+  gap: calc(12 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: calc(28 * var(--u));
+}
+
+.name-tag .name {
+  font-weight: 600;
+}
+
+.name-tag .role {
+  font-weight: 500;
+}
+
+/* ── 오른쪽 장부면 ──────────────────────────────────── */
+
+.right-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: calc(864 * var(--u));
+  height: 100%;
+  padding: calc(56 * var(--u)) calc(64 * var(--u));
+  background: var(--paper);
+}
+
+/* 스프레드: 생각을 자산 바로 위에 둔다. 소희의 시선이 내려가는 쪽이다 */
+.page-foot {
+  margin-top: auto;
+}
+
+.page-foot .thought {
+  margin-bottom: calc(32 * var(--u));
+}
+
+.page-week {
+  transition: opacity var(--t-ui) linear;
+}
+
+.page-week[data-shown='false'] {
+  opacity: 0;
+}
+
+.label {
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.amount .unit {
+  margin-left: 0.12em;
+  font-size: 0.75em;
+  color: var(--ink-2);
+}
+
+/* 장부의 두 줄 */
+.assets {
+  display: grid;
+  gap: calc(4 * var(--u));
+  margin-top: auto;
+  padding-top: calc(16 * var(--u));
+  border-top: 1px solid var(--rule);
+  transition: border-color var(--t-ui) linear;
+}
+
+.assets[data-shown='false'] {
+  border-top-color: transparent;
+}
+
+.asset-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  transition: opacity var(--t-ui) linear;
+}
+
+.asset-row[data-shown='false'] {
+  opacity: 0;
+}
+
+.asset-row dt {
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.asset-row dd {
+  font-family: var(--ledger);
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  font-weight: 500;
+}
+
+.asset-row dd .unit {
+  font-size: 0.6em;
+}
+
+/* ── 첫 결정 ───────────────────────────────────────── */
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.goal {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+.product {
+  margin-top: calc(40 * var(--u));
+}
+
+.product-name {
+  font-size: calc(30 * var(--u));
+  line-height: calc(42 * var(--u));
+  font-weight: 600;
+}
+
+.cost-rows {
+  margin-top: calc(8 * var(--u));
+}
+
+.cost-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--ledger);
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+.cost-row dt {
+  font-family: var(--sans);
+  color: var(--ink-2);
+}
+
+/* 표 안의 단위: 24px 숫자 옆에서 21px(720p에서 14px) */
+.cost-row .unit,
+.price-row .profit .unit,
+.price-row .cover .unit {
+  font-size: 0.875em;
+}
+
+.decision > .thought {
+  margin-top: calc(32 * var(--u));
+}
+
+.price-table {
+  margin-top: calc(28 * var(--u));
+}
+
+.price-head,
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr calc(170 * var(--u)) calc(230 * var(--u));
+  align-items: baseline;
+}
+
+.price-head {
+  padding-bottom: calc(8 * var(--u));
+  border-bottom: 1px solid var(--rule);
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.price-head span + span,
+.price-row .profit,
+.price-row .cover {
+  text-align: right;
+}
+
+.price-row {
+  position: relative;
+  align-items: center;
+  height: calc(64 * var(--u));
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--ledger);
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+  cursor: pointer;
+}
+
+.price-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.price-row:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: calc(4 * var(--u));
+}
+
+.price-row .price {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  font-weight: 500;
+}
+
+.radio {
+  flex: none;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.price-row[data-selected='true'] .radio {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--paper);
+}
+
+/* 고른 값은 다시 봐도 바로 찾을 수 있게 */
+.price-row[data-selected='true'] .price {
+  font-weight: 600;
+}
+
+.note-mark {
+  margin-left: 0.15em;
+  font-size: 0.8em;
+  line-height: 0;
+}
+
+.notes {
+  margin-top: calc(12 * var(--u));
+  list-style: none;
+  font-size: calc(21 * var(--u));
+  line-height: calc(30 * var(--u));
+  color: var(--ink-2);
+}
+
+/* 표식은 기준선에, 본문 시작점은 한 줄로 맞춘다 */
+.notes li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35em;
+}
+
+.button {
+  align-self: flex-start;
+  height: calc(56 * var(--u));
+  padding: 0 calc(28 * var(--u));
+  border: 1px solid var(--ink);
+  border-radius: calc(2 * var(--u));
+  font-family: var(--sans);
+  font-size: calc(24 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button:disabled {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: default;
+}
+
+.button:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: calc(4 * var(--u));
+}
+
+/* 고르기 전과 후에 폭이 변하지 않게 한다 */
+.decision > .button {
+  width: calc(248 * var(--u));
+  margin-top: calc(28 * var(--u));
+  padding: 0;
+}
+
+/* 확정 */
+.confirmed {
+  margin-top: calc(40 * var(--u));
+}
+
+.confirmed-line {
+  display: flex;
+  align-items: baseline;
+  gap: calc(16 * var(--u));
+  font-family: var(--ledger);
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  font-weight: 600;
+}
+
+.confirmed-label {
+  font-family: var(--sans);
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.confirmed-line .amount .unit {
+  font-size: 0.6em;
+  font-weight: 500;
+}
+
+.confirmed-line .seal {
+  align-self: center;
+  margin-left: calc(-4 * var(--u));
+}
+
+.seal {
+  padding: calc(2 * var(--u)) calc(8 * var(--u));
+  border: 1.5px solid var(--seal);
+  border-radius: calc(2 * var(--u));
+  font-family: var(--sans);
+  font-size: calc(20 * var(--u));
+  line-height: calc(26 * var(--u));
+  font-weight: 600;
+  color: var(--seal);
+}
+
+.confirmed .thought {
+  margin-top: calc(24 * var(--u));
+}
+
+/* 초안의 끝 안내는 자산 구분선 32px 위에 한 묶음으로 */
+.end {
+  margin-top: auto;
+  margin-bottom: calc(32 * var(--u));
+}
+
+.end + .assets {
+  margin-top: 0;
+}
+
+.end-note {
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  color: var(--ink-2);
+}
+
+.text-button {
+  margin-top: calc(4 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+/* ── 시작 화면 ─────────────────────────────────────── */
+
+/* 글은 나중에 장부가 놓일 오른쪽 면 자리에 둔다(M2 사용자 선택). 정렬선은 장부 안쪽 x=1120 */
+.start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(1056 * var(--u)) 1fr;
+  align-items: center;
+}
+
+.start-block {
+  grid-column: 2;
+  padding-left: calc(64 * var(--u));
+}
+
+.title {
+  font-size: calc(72 * var(--u));
+  line-height: calc(84 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+  color: var(--ink-2);
+}
+
+/* 버튼, 진행선, 실패 안내가 같은 자리를 쓴다. 바뀌어도 제목이 움직이지 않는다 */
+.start-action {
+  display: flex;
+  align-items: center;
+  min-height: calc(56 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+
+.loading-line {
+  position: relative;
+  width: calc(248 * var(--u));
+  height: 1px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.loading-line span {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.load-error p,
+.error-text {
+  max-width: calc(600 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+
+.error-actions .text-button {
+  margin-top: 0;
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+/* ── 재생 중 ───────────────────────────────────────── */
+
+/* 건너뛰기: 조용하게, 그러나 늘 같은 자리에. 글은 스프레드에서 장부면 머리의 주차와 같은 줄, 같은 여백에 놓인다.
+   창고 전경과 영상의 오른쪽 위는 어두워 먹청 글자의 대비가 3.1~3.6에 그친다(npm run contrast).
+   계획서 5.4대로 글 뒤에 지면색의 얇은 띠를 깐다. 장부면 위에서는 같은 색이라 보이지 않는다 */
+.skip {
+  position: absolute;
+  top: calc(52 * var(--u));
+  right: calc(52 * var(--u));
+  margin-top: 0;
+  padding: calc(4 * var(--u)) calc(12 * var(--u));
+  background: var(--paper);
+}
+
+.playback-error {
+  justify-content: center;
+}
+
+/* 화면이 바뀌면 초점을 그 화면의 제목으로 옮긴다(계획서 8.6).
+   키보드로 왔을 때만 표시가 보이고, 마우스로 왔을 때는 브라우저가 그리지 않는다.
+   표시는 단 전체가 아니라 글자에 맞춘다 */
+.product-name,
+.confirmed-line,
+.text-path-heading {
+  width: fit-content;
+}
+
+.product-name:focus-visible,
+.confirmed-line:focus-visible,
+.text-path-heading:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: calc(6 * var(--u));
+}
+
+/* ── 글로 진행 ─────────────────────────────────────── */
+
+.text-path-image {
+  object-position: 85% center;
+}
+
+.text-path-body {
+  display: grid;
+  gap: calc(16 * var(--u));
+  justify-items: start;
+  margin-top: calc(40 * var(--u));
+}
+
+.text-path-body .button {
+  margin-top: calc(24 * var(--u));
+}
+
+/* ── ⑦ 1주차 결산(정적 프레임, 계획서 1.2) ──────────── */
+
+/* 왼쪽 면은 같은 창고의 선반 쪽. 재고가 사는 곳이다(계획서 3.6) */
+.settlement-image {
+  object-position: 12% center;
+}
+
+.settlement {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.settlement .thought {
+  margin-top: calc(32 * var(--u));
+  font-size: calc(28 * var(--u));
+  line-height: calc(44 * var(--u));
+}
+
+.statement {
+  margin-top: calc(40 * var(--u));
+}
+
+.statement + .statement {
+  margin-top: calc(32 * var(--u));
+}
+
+.statement-title,
+.statement-total-label {
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.statement-rows {
+  margin-top: calc(8 * var(--u));
+}
+
+/* 항목 / 계산(옅게) / 금액. 금액 열은 오른쪽 끝을 자산 숫자와 맞춘다 */
+.statement-row {
+  display: grid;
+  grid-template-columns: 1fr calc(230 * var(--u)) calc(190 * var(--u));
+  align-items: baseline;
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+.statement-detail {
+  font-size: calc(21 * var(--u));
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.statement-value {
+  font-family: var(--ledger);
+  text-align: right;
+}
+
+.statement-row .unit {
+  font-size: 0.875em;
+}
+
+/* '매출에서 뺄 비용' 한 줄과, 그 아래 들여쓴 비용 항목. 빼는 값이라는 단서를 항목 쪽에 둔다 */
+.statement-group {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.statement-costs dt {
+  padding-left: calc(24 * var(--u));
+}
+
+/* 합계: 구분선 아래 한 줄. 주간 이익은 확정 금액과 같은 무게(40/48·600) */
+.statement-total,
+.statement-subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: calc(8 * var(--u));
+  padding-top: calc(12 * var(--u));
+  border-top: 1px solid var(--rule);
+  font-family: var(--ledger);
+}
+
+.statement-total {
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  font-weight: 600;
+}
+
+.statement-total .amount .unit {
+  font-size: 0.6em;
+  font-weight: 500;
+}
+
+.statement-subtotal {
+  font-size: calc(24 * var(--u));
+  line-height: calc(36 * var(--u));
+  font-weight: 500;
+}
+
+/* 두 번째 잉크: 음수 금액(손실, 줄어든 현금)에만(계획서 5.2) */
+.amount[data-negative] .num {
+  color: var(--seal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asset-row,
+  .assets,
+  .page-week {
+    transition: none;
+  }
+
+  .veil {
+    display: none;
+  }
+}
+
+/* ── 개발용: ?scrub ────────────────────────────────── */
+
+.scrubber {
+  position: fixed;
+  right: 24px;
+  bottom: 16px;
+  left: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.scrubber input {
+  flex: 1;
+}
+
+/* ── 개발용: ?frames ───────────────────────────────── */
+
+#root:has(.frames-index) {
+  place-items: start;
+  overflow: auto;
+}
+
+.frames-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 480px);
+  gap: 32px;
+  width: 100%;
+  padding: 32px;
+}
+
+.frames-index figure {
+  margin: 0;
+}
+
+.frames-thumb {
+  width: 480px;
+  height: 270px;
+  overflow: hidden;
+  outline: 1px solid var(--rule);
+}
+
+.frames-thumb iframe {
+  width: 1920px;
+  height: 1080px;
+  border: 0;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+}
+
+.frames-index figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.frames-index a {
+  color: var(--ink);
+}
