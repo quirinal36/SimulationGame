@@ -65,7 +65,7 @@ export async function preloadIntro(
       Promise.all(IMAGES.map(loadImage)),
       document.fonts.load('400 32px "MaruBuri"', '오늘부터 여기가 내 가게다.'),
       // 쓰는 굵기 셋을 모두 받는다: 본문 400, 라벨과 장부 숫자 500, 상품 이름과 확정 금액 600
-      ...[400, 500, 600].map((weight) => document.fonts.load(`${weight} 24px "Pretendard"`, '궤도 재고 가용 현금 0123456789')),
+      ...[400, 500, 600].map((weight) => document.fonts.load(`${weight} 24px "Pretendard"`, '비즈니스 운영 시뮬레이션 재고 가용 현금 0123456789')),
     ])
     // 이미지와 서체는 취소 신호를 듣지 않는다. 기다리는 사이에 취소됐으면 URL을 만들지 않는다
     signal.throwIfAborted()

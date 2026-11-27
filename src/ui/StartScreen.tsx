@@ -44,7 +44,7 @@ export function StartScreen({
   return (
     <div className="start">
       <div className="start-block">
-        <h1 className="title">궤도</h1>
+        <h1 className="title">비즈니스 운영 시뮬레이션</h1>
         <p className="subtitle">작은 온라인 상점을 키우는 6주</p>
         <div className="start-action">
           {status === 'ready' && (
